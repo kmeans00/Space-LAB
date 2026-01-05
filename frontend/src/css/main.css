@@ -1,0 +1,248 @@
+/* 전체 레이아웃 스크롤 부드럽게 */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  scroll-behavior: smooth;
+  background-color: black;
+  color: white;
+  height: 100%;
+  overflow: hidden;
+}
+
+.main-container {
+  height: 100vh;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.main-container::-webkit-scrollbar {
+  display: none;
+}
+
+.section {
+  height: 100vh;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.main-section-content.right-align {
+  position: absolute;
+  background-color: transparent;
+  top: 50%;
+  right: 8%;
+  transform: translateY(-50%);
+  z-index: 1;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: white;
+}
+
+.main-wrapper {
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.main-wrapper.fade-in {
+  opacity: 1;
+}
+
+.main-wrapper.fade-out {
+  opacity: 0;
+}
+
+/* 등장 애니메이션: 아래에서 위로 페이드인 */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.main-container::-webkit-scrollbar {
+  display: none;                       /* Chrome, Safari 등 Webkit용 스크롤바 제거 */
+}
+
+/* 첫 번째 섹션 */
+.main-section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #2a2a2a, #0e0e0e);
+  background-size: cover;
+}
+
+/* Canvas: 아래 레이어 */
+.main-section-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.main-section-content {
+  position: absolute;
+  top: 50%;
+  left: 24%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  padding: 2rem;
+  background-color: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+}
+
+/* 큰 제목 */
+.title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  filter:
+          drop-shadow(0 0 6px rgba(255, 255, 255, 0.25))
+          drop-shadow(0 0 14px rgba(173, 216, 230, 0.18))
+          drop-shadow(0 0 22px rgba(255, 255, 255, 0.12));
+}
+
+/* 설명 문구 */
+.subtitle {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  filter:
+          drop-shadow(0 0 4px rgba(255, 255, 255, 0.15))
+          drop-shadow(0 0 10px rgba(173, 216, 230, 0.12))
+          drop-shadow(0 0 18px rgba(255, 255, 255, 0.1));
+}
+
+/* 시작 버튼 스타일 */
+.start-button {
+  padding: 1rem 4rem 1rem 2.5rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: white;
+  background-color: transparent;
+  border: 3px ridge rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.start-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.start-button:hover::after {
+  transform: translateY(-50%) translateX(4px);
+}
+
+/* 화살표 아이콘 추가용 */
+.start-button::after {
+  content: '▶';
+  font-size: 0.9rem;
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.8;
+  transition: transform 0.3s ease;
+}
+
+/* 공통 섹션 스타일 */
+.section {
+  scroll-snap-align: start;             /* 섹션별로 스냅 맞춤 */
+  height: 100vh;                        /* 섹션 높이 전체 화면 */
+  flex-shrink: 0;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  background-color: black;
+}
+
+/* Section 제목 스타일 */
+.section h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+/* Section 본문 스타일 */
+.section p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* 중앙 정렬 스타일 (좌우정렬 아닌 경우) */
+.main-section3-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  padding: 2rem;
+  background-color: transparent;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* 섹션 상단 안개 */
+.section-fade-top {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 섹션과 섹션 사이 흐릿한 구분선 */
+.section-divider {
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), transparent);
+  filter: blur(6px);
+}
+
+/* 섹션 배경 그라데이션 (부드러운 색 연결) */
+.dark-gradient {
+  background: linear-gradient(to bottom, #000000, #0a0a0a);
+}
+
+.light-gradient {
+  background: linear-gradient(to bottom, #0a0a0a, #232323 50%, #111111);
+}
+
+.gradient-2 {
+  background: linear-gradient(to bottom, #0e0e0e, rgba(42, 42, 42, 0.83));
+}

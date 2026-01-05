@@ -1,0 +1,254 @@
+.collapsible-wrapper {
+    height: calc(100vh - 90px);
+    margin-top: 90px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: black;
+    background-size: 100% 300%;
+    animation: bgFlow 40s ease-in-out infinite;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Pretendard', sans-serif;
+}
+
+@keyframes bgFlow {
+    0% { background-position: 0 0; }
+    50% { background-position: 0 100%; }
+    100% { background-position: 0 0; }
+}
+
+/* 🔥 본문 열릴 때: 부드러운 scale+fade */
+@keyframes slideFade {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 🔥 토글 내용 애니메이션 */
+@keyframes fadeInDelay {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 🔥 이미지 등장 애니메이션 */
+@keyframes smoothExpand {
+    0% {
+        opacity: 0;
+        transform: scaleY(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+/* 섹션 */
+.collapsible-wrapper:not(.open-mode) .section-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 6px 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    transition: all 0.6s ease;
+    z-index: 1;
+}
+
+.section-box.active {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border-radius: 0;
+    transition: all 0.6s ease;
+}
+
+.section-box.hide {
+    display: none;
+}
+
+/* 헤더 */
+.section-header {
+    min-height: 64px;
+    padding: 0.6rem 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    background: linear-gradient(90deg, #1d1d1d, #2a2a2a);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #f0f0f0;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    border-left: 1px solid rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(4px);
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,0.02), 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: background 0.3s ease;
+    position: relative;
+    border-radius: 12px 12px 0 0;
+    z-index: 2;
+}
+
+.section-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, #ffd95c, #fff2a6, #ffd95c);
+    animation: shimmer 6s linear infinite;
+    opacity: 0.2;
+    background-size: 300% 100%;
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.section-header:active::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 217, 92, 0.15) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    opacity: 0.3;
+    pointer-events: none;
+    animation: ripple 0.6s ease-out;
+    z-index: 1;
+}
+
+@keyframes ripple {
+    0% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.5); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+}
+
+.section-header:hover {
+    background: linear-gradient(90deg, #2a2a2a, #353535);
+    color: #fff8e1;
+}
+
+.collapsible-wrapper:not(.open-mode) .section-box .section-header {
+    height: 100%;
+}
+
+/* 본문 */
+.section-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.8rem;
+    color: #e0e0e0;
+    background: linear-gradient(to bottom, #1a1a1a, #0f0f0f);
+    box-shadow: inset 0 0 24px rgba(255,255,255,0.01), 0 2px 4px rgba(0, 0, 0, 0.3);
+    animation: slideFade 0.6s ease forwards;
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+    z-index: 2;
+    position: relative;
+    border-radius: 0 0 12px 12px;
+}
+
+.section-body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 40px;
+    width: 100%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.04), transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.section-body p {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+/* 화살표 */
+.arrow {
+    font-size: 1rem;
+    color: #ffd95c;
+    transition: transform 0.3s ease;
+}
+
+.section-box.active .arrow {
+    transform: rotate(180deg);
+}
+
+/* 공통 폰트 적용 */
+.section-header,
+.section-body,
+.section-body p,
+.arrow {
+    font-family: 'Pretendard', sans-serif;
+}
+
+/* 토글 기능 */
+.simple-toggle {
+    cursor: pointer;
+    color: #ffd95c;
+    margin: 1rem 0;
+    font-weight: 500;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.simple-toggle:hover {
+    color: #fff3c0;
+}
+
+.toggle-icon {
+    font-size: 0.65rem;
+    line-height: 1;
+}
+
+/* 🔥 토글 내용 등장 애니메이션 */
+.simple-toggle-content {
+    margin-left: 1rem;
+    margin-top: 0.2rem;
+    color: #ccc;
+    font-size: 0.7rem;
+    line-height: 1.6;
+    animation: fadeInDelay 0.4s ease forwards;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* 이미지 효과 */
+.theory-img {
+    max-width: 60%;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    display: block;
+    margin-left: 0;
+    margin-right: auto;
+    animation: smoothExpand 0.5s ease forwards;
+}

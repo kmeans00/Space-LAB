@@ -1,0 +1,193 @@
+/* Global Reset & Base Theme */
+html, body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    background: #0e0e0e;
+    color: #ffffff;
+    font-family: 'Pretendard', sans-serif;
+    min-height: 100vh;
+}
+
+/* Dedicated Scroll Container */
+.theory-viewport {
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Page Layout */
+.theory-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.theory-container {
+    box-sizing: border-box;
+    padding: 120px 0 120px;
+    flex-grow: 1;
+}
+
+/* Section Styling */
+.theory-section {
+    scroll-margin-top: 120px;
+    padding: 60px 0;
+    border-bottom: 1px solid #222;
+    min-height: 100vh;
+}
+
+.theory-section-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid #444;
+    padding-bottom: 6px;
+    margin-bottom: 24px;
+    line-height: 1.4;
+    position: relative;
+    padding-left: 18px;
+}
+.theory-section-title::before {
+    content: '▍';
+    color: #ffde59;
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 1.4rem;
+    line-height: 1.6rem;
+}
+
+.section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 0 0;
+    box-sizing: border-box;
+}
+
+/* Gradient Backgrounds */
+.gradient-1 { background: linear-gradient(to bottom right, #0e0e0e, #1a1a1a); }
+.gradient-2 { background: linear-gradient(to bottom right, #0d1012, #161616); }
+.gradient-3 { background: linear-gradient(to bottom right, #111111, #1e1a13); }
+
+/* Sidebar Navigation */
+.side-nav {
+    position: fixed;
+    top: 80px;
+    right: 32px;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.75);
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(6px);
+    width: 200px;
+}
+
+.side-nav-header {
+    color: #ffde59;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #444;
+}
+
+.side-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.side-nav li {
+    margin-bottom: 0.4rem;
+}
+
+/* 공통 기본 스타일 */
+.side-nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    display: block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    position: relative;
+}
+
+.side-nav > ul > li > a {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.side-nav ul ul a {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.side-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffde59;
+}
+
+.side-nav a.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffde59;
+    font-weight: bold;
+}
+
+/* Image Reveal Effect */
+.theory-img {
+    max-width: 100%;
+    margin: 20px auto;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    display: block;
+}
+
+.theory-img.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Text Block Format */
+.theory-item-title,
+.theory-item h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 40px 0 12px;
+    color: #ffde59;
+    border-left: 4px solid #ffde59;
+    padding-left: 12px;
+}
+
+.theory-item-title::before {
+    color: #ffde59;
+    margin-right: 6px;
+}
+
+.theory-item p {
+    line-height: 1.6;
+    font-size: 0.95rem;
+    color: #ccc;
+    margin-top: 12px;
+}
+
+.theory-item {
+    margin-bottom: 48px;
+}
+
+/* Bottom Spacer */
+body::after {
+    content: '';
+    display: block;
+    height: 160px;
+}

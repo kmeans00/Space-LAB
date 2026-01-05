@@ -1,0 +1,237 @@
+/* 폰트 설정 */
+@font-face {
+    font-family: 'Inversionz';
+    src: url('/fonts/InversionzUnboxed.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 전체화면 아닐 때 메뉴 숨기기 */
+@media (max-width: 768px) {
+    .menu-area {
+        display: none;
+    }
+}
+
+/* 헤더 기본 스타일 */
+.custom-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    z-index: 1000;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+    transition: all 0.3s ease;
+    overflow: visible;
+}
+
+/* 로고 영역 */
+.logo-area {
+    flex: 1;
+}
+
+.header-logo {
+    height: 65px;
+    object-fit: contain;
+    cursor: pointer;
+    filter:
+            drop-shadow(0 0 8px rgba(255,255,255,0.8))
+            drop-shadow(0 0 20px rgba(173,216,230,0.4))
+            drop-shadow(0 0 35px rgba(255,255,255,0.3));
+    margin-left: 30px;
+}
+
+/* 메뉴 중앙 정렬 및 글꼴 적용 */
+.menu-area {
+    flex: 30;
+    display: flex;
+    justify-content: center;
+    gap: 6rem;
+    font-family: 'Inversionz', sans-serif;
+}
+
+/* 상단 메뉴 링크 스타일 */
+.menu-link {
+    position: relative;
+    color: white;
+    font-size: 1.6rem;
+    letter-spacing: -1.6px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.menu-link:hover {
+    color: white;
+    filter:
+            drop-shadow(0 0 8px rgba(255,255,255,0.8))
+            drop-shadow(0 0 20px rgba(173,216,230,0.4))
+            drop-shadow(0 0 35px rgba(255,255,255,0.3));
+}
+
+/* 메뉴 링크 underline 효과 */
+.menu-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.menu-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* 드롭다운 통합 컨테이너 */
+.nav-item-with-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* 드롭다운 메뉴 위치 및 전환 효과 */
+.nav-item-with-dropdown .dropdown-menu {
+    position: absolute;
+    top: 60%;
+    left: 0;
+    background: transparent;
+    padding: 0.2rem;
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* 드롭다운 메뉴 열릴 때 효과 */
+.nav-item-with-dropdown .dropdown-menu.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* 드롭다운 항목 목록 스타일 */
+.dropdown-menu li {
+    white-space: nowrap;
+}
+
+/* 드롭다운 항목 텍스트 스타일 */
+.dropdown-menu li a {
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+    font-weight: 500;
+    color: white;
+    text-decoration: none;
+    display: block;
+    transition: color 0.2s ease, filter 0.2s ease;
+}
+
+/* hover 시 노란색 + 부드러운 불빛 */
+.dropdown-menu li a:hover {
+    color: #fbbf24;
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.4));
+}
+
+/* 우측 프로필 영역 */
+.profile-area {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-right: 80px;
+    position: relative;
+}
+
+/* 프로필 이미지 스타일 */
+.profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    cursor: pointer;
+    display: block;
+    margin-top: 2px;
+}
+
+/* 프로필 모달 전체 박스 */
+.profile-modal {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 260px;
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    padding: 1.2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+/* 모달 내 프로필 이미지 */
+.modal-profile-img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    margin-bottom: 0.8rem;
+}
+
+/* 이름/이메일 텍스트 */
+.profile-info {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.profile-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    color: #fff;
+}
+
+.profile-email {
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+/* 로그아웃 버튼 */
+.logout-button {
+    width: 100%;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #fbbf24;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+    transition: background 0.3s ease;
+}
+
+.logout-button:hover {
+    background-color: #facc15;
+}
+
+/* 회원 탈퇴 링크 */
+.delete-account {
+    font-size: 0.75rem;
+    color: #999;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 0.4rem;
+    align-self: flex-end;
+}

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cosmos.backend.mapper.StatisticsMapper">
+
+    <!-- ✅ 일별 성공 횟수 -->
+    <select id="getSuccessCountByDay" resultType="map">
+        SELECT DATE(e.created_dt) AS launch_date, r.lc_site AS launch_pad, COUNT(*) AS success_count
+        FROM sp_rocket r
+            JOIN sp_engine e ON r.sim_id = e.engine_id
+        WHERE e.final_status = 'completed'
+          AND DATE(e.created_dt) = CURDATE()
+        GROUP BY DATE(e.created_dt), r.lc_site
+        ORDER BY launch_date ASC
+    </select>
+
+    <!-- ✅ 주별 성공 횟수 -->
+    <select id="getSuccessCountByWeek" resultType="map">
+        SELECT r.lc_site AS launch_pad, COUNT(*) AS success_count
+        FROM sp_rocket r
+                 JOIN sp_engine e ON r.sim_id = e.engine_id
+        WHERE e.final_status = 'completed'
+          AND DATE(e.created_dt) BETWEEN CURDATE() - INTERVAL 6 DAY AND CURDATE()
+        GROUP BY r.lc_site
+        ORDER BY success_count DESC
+    </select>
+
+    <!-- ✅ 오늘 기준 final_orbit_region 개수 -->
+    <select id="getOrbitCountByDay" resultType="map">
+        SELECT final_orbit_region AS orbit, COUNT(*) AS orbit_count
+        FROM sp_engine
+        WHERE final_status = 'completed'
+          AND DATE(created_dt) = CURDATE()
+        GROUP BY final_orbit_region
+        ORDER BY orbit;
+    </select>
+
+    <!-- ✅ 최근 7일 기준 final_orbit_region 개수 -->
+    <select id="getOrbitCountByWeek" resultType="map">
+        SELECT final_orbit_region AS orbit, COUNT(*) AS orbit_count
+        FROM sp_engine
+        WHERE final_status = 'completed'
+          AND DATE(created_dt) BETWEEN CURDATE() - INTERVAL 6 DAY AND CURDATE()
+        GROUP BY final_orbit_region
+        ORDER BY orbit;
+    </select>
+
+    <!-- ✅ 유저별 성공률 (전체 기준) -->
+    <select id="getUserStats" resultType="map">
+        SELECT
+            u.user_name,
+            COUNT(r.sim_id) AS total_attempts,
+            SUM(CASE WHEN e.final_status = 'completed' THEN 1 ELSE 0 END) AS success_count,
+            ROUND(
+                    SUM(CASE WHEN e.final_status = 'completed' THEN 1 ELSE 0 END) / COUNT(r.sim_id) * 100,
+                    2
+            ) AS success_rate
+        FROM sp_user u
+                 JOIN sp_rocket r ON u.user_id = r.user_id_rocket
+                 JOIN sp_engine e ON r.sim_id = e.engine_id
+        GROUP BY u.user_name, u.user_id
+        ORDER BY total_attempts DESC, success_rate DESC
+            LIMIT 20
+    </select>
+
+    <!-- ✅ 유저별 성공률 (오늘 기준) -->
+    <select id="getUserStatsByDay" resultType="map">
+        SELECT
+            u.user_name,
+            COUNT(r.sim_id) AS total_attempts,
+            SUM(CASE WHEN e.final_status = 'completed' THEN 1 ELSE 0 END) AS success_count,
+            ROUND(
+                    SUM(CASE WHEN e.final_status = 'completed' THEN 1 ELSE 0 END) / COUNT(r.sim_id) * 100,
+                    2
+            ) AS success_rate
+        FROM sp_user u
+                 JOIN sp_rocket r ON u.user_id = r.user_id_rocket
+                 JOIN sp_engine e ON r.sim_id = e.engine_id
+        WHERE DATE(e.created_dt) = CURDATE()
+        GROUP BY u.user_name, u.user_id
+        ORDER BY total_attempts DESC, success_rate DESC
+            LIMIT 20
+    </select>
+
+    <!-- ✅ 유저별 성공률 (최근 7일 기준) -->
+    <select id="getUserStatsByWeek" resultType="map">
+        SELECT
+            u.user_name,
+            COUNT(r.sim_id) AS total_attempts,
+            SUM(CASE WHEN e.final_status = 'completed' THEN 1 ELSE 0 END) AS success_count,
+            ROUND(
+                    SUM(CASE WHEN e.final_status = 'completed' THEN 1 ELSE 0 END) / COUNT(r.sim_id) * 100,
+                    2
+            ) AS success_rate
+        FROM sp_user u
+                 JOIN sp_rocket r ON u.user_id = r.user_id_rocket
+                 JOIN sp_engine e ON r.sim_id = e.engine_id
+        WHERE DATE(e.created_dt) BETWEEN CURDATE() - INTERVAL 6 DAY AND CURDATE()
+        GROUP BY u.user_name, u.user_id
+        ORDER BY total_attempts DESC, success_rate DESC
+            LIMIT 20
+    </select>
+
+    <!-- ✅ 특정 유저의 로켓 발사 기록 조회 -->
+    <select id="getUserRocketHistory" parameterType="string" resultType="com.cosmos.backend.domain.RocketHistoryDto">
+        SELECT
+            u.user_name, r.rocket_model, r.lc_site, e.created_dt, e.final_orbit_region, e.final_status, r.sim_id
+        FROM sp_user u
+                 JOIN sp_rocket r ON u.user_id = r.user_id_rocket
+                 JOIN sp_engine e ON r.sim_id = e.engine_id
+        WHERE r.user_id_rocket = #{userId}
+        ORDER BY e.created_dt DESC
+    </select>
+
+    <!-- ✅ 전체 유저의 로켓 발사 기록 조회 -->
+    <select id="getAllUserRocketHistory" resultType="com.cosmos.backend.domain.RocketHistoryDto">
+        SELECT
+            u.user_name, r.rocket_model, r.lc_site, e.created_dt, e.final_orbit_region, e.final_status, r.sim_id
+        FROM sp_user u
+                 JOIN sp_rocket r ON u.user_id = r.user_id_rocket
+                 JOIN sp_engine e ON r.sim_id = e.engine_id
+        ORDER BY e.created_dt DESC
+    </select>
+
+
+
+
+</mapper>

@@ -1,0 +1,3 @@
+[
+{"time":0.0,"mass":0.0,"velocity":Infinity,"altitude":0.0,"acceleration":Infinity,"fuelRemaining":0.0,"dragForce":379630.70093726146,"thrust":0.0,"stage":2,"positionX":-Infinity,"positionY":-Infinity,"positionZ":-Infinity,"velocityX":-Infinity,"velocityY":-Infinity,"velocityZ":-Infinity,"accelerationX":-Infinity,"accelerationY":-Infinity,"accelerationZ":-Infinity,"angularVelocity":NaN,"coriolisAcceleration":Infinity,"centrifugalAcceleration":0.02614499590463651,"earthRotationSpeed":408.1295981773917,"atmosphericDensity":1.225,"flightPathAngle":90.0,"orbitalVelocityRequired":90.0,"energy":Infinity,"status":"failed","orbitRegion":"suborbital","orbitalPeriod":Infinity}
+]

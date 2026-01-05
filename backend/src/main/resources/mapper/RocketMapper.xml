@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cosmos.backend.mapper.RocketMapper">
+    <insert id="insertRocket" parameterType="com.cosmos.backend.domain.Rocket">
+        INSERT INTO sp_rocket (sim_id, user_id_rocket, rocket_model, s1_thrust, s1_burntime, s2_thrust, s2_burntime,
+                               sat_mass, fuel_type, s1_fuel, s2_fuel, lc_site, lc_latitude, lc_longtitude, lc_angle, lc_dt,
+                               sim_result, sim_dt, weather, temperature, wind_vel, wind_dir, drag_coefficient, frontal_area, orbit_name)
+        VALUES (#{simId}, #{userIdRocket}, #{rocketModel}, #{s1Thrust}, #{s1Burntime}, #{s2Thrust}, #{s2Burntime}, #{satMass},
+                #{fuelType}, #{s1Fuel}, #{s2Fuel}, #{lcSite}, #{lcLatitude}, #{lcLongtitude}, #{lcAngle}, #{lcDt}, #{simResult},
+                #{simDt}, #{weather}, #{temperature}, #{windVel}, #{windDir}, #{dragCoefficient}, #{frontalArea}, #{orbitName})
+    </insert>
+
+    <!-- RocketMapper.xml -->
+    <select id="selectRocketBySimId" parameterType="string" resultType="Rocket">
+        SELECT * FROM sp_rocket WHERE sim_id = #{simId}
+    </select>
+
+
+</mapper>

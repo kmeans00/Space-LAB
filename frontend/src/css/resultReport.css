@@ -1,0 +1,120 @@
+.result-report-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 배경 딤 처리 */
+.result-report-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(2px);
+  z-index: -1;
+}
+
+/* 모달 본체 */
+.result-report-modal {
+  width: 60%;
+  height: 80%;
+  overflow-y: auto;
+  background: rgba(1, 7, 8, 0.85);
+  color: white;
+  padding: 2rem;
+  border-radius: 16px;
+  font-family: 'Pretendard', sans-serif;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  /* 스크롤바 숨김 */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.result-report-modal::-webkit-scrollbar {
+  display: none;
+}
+
+.result-report-modal h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.result-report-modal p {
+  font-size: 1rem;
+}
+
+.result-section {
+  margin-top: 2rem;
+}
+.result-section ul {
+  line-height: 1.8;
+}
+
+.result-button-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem; /* 버튼 사이 간격 */
+  margin-top: 2rem;
+}
+
+.result-button {
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  transition: background 0.3s ease;
+  min-width: 100px;
+  text-align: center;
+}
+
+/* 버튼별 색상 */
+.result-button.close {
+  background-color: #ff5f5f;
+}
+.result-button.close:hover {
+  background-color: #e04e4e;
+}
+
+.result-button.home {
+  background-color: #32ff7e;
+}
+.result-button.home:hover {
+  background-color: #29e46e;
+}
+
+
+.modal-info-row {
+  display: flex;
+  width: 100%;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.result-section.half {
+  flex: 1;
+ background: rgba(65, 65, 65, 0.85);
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.result-section.full {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.modal-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-status {
+  text-align: center;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}

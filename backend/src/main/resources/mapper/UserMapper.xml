@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cosmos.backend.mapper.UserMapper">
+
+    <!-- DB 인증 유저 찾기 -->
+    <select id="findByUserId" resultType="com.cosmos.backend.domain.User">
+        SELECT * FROM sp_user WHERE user_id = #{userId} AND user_provider = #{userProvider}
+    </select>
+
+    <!-- 회원 가입 처리 -->
+    <insert id="insertUser">
+        INSERT INTO sp_user (
+            user_id, user_email, user_name, user_dt, user_provider, user_status, user_profile
+        ) VALUES (
+                     #{userId}, #{userEmail}, #{userName}, NOW(), #{userProvider}, #{userStatus}, #{userProfile}
+                 )
+    </insert>
+
+    <!-- 회원 탈퇴 처리 / DELETE가 아니라 UPDATE 개념, userStatus를 1에서 0으로 바꿈 -->
+    <update id="deleteUser">
+        UPDATE sp_user SET user_status = 0, user_deleted_at = NOW() WHERE user_id = #{userId}
+    </update>
+
+</mapper>
+

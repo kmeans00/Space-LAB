@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cosmos.backend.mapper.EngineMapper">
+
+    <insert id="insertEngineData" parameterType="com.cosmos.backend.domain.Engine">
+        INSERT INTO sp_engine (engine_id, file_path, file_size, tick_count,
+                               created_dt, final_status, final_orbit_region,
+                               semi_major_axis, eccentricity, final_altitude,
+                               final_velocity, final_pos_x, final_pos_y, final_pos_z)
+        VALUES (#{engineId}, #{filePath}, #{fileSize}, #{tickCount}, #{createdDt},
+                #{finalStatus}, #{finalOrbitRegion}, #{semiMajorAxis}, #{eccentricity},
+                #{finalAltitude}, #{finalVelocity}, #{finalPosX}, #{finalPosY}, #{finalPosZ})
+    </insert>
+
+
+    <select id="selectAllEngines" resultType="com.cosmos.backend.domain.Engine">
+        SELECT * FROM sp_engine
+    </select>
+
+    <select id="selectEngineByFilePath" resultType="com.cosmos.backend.domain.Engine">
+        SELECT * FROM sp_engine WHERE file_path = #{path}
+    </select>
+
+    <select id="selectEngineBySimId" parameterType="string" resultType="com.cosmos.backend.domain.Engine">
+        SELECT * FROM sp_engine WHERE engine_id = #{simId}
+    </select>
+
+</mapper>

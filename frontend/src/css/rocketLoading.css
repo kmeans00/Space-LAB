@@ -1,0 +1,46 @@
+/* 폰트 설정 */
+@font-face {
+    font-family: 'Inversionz';
+    src: url('/fonts/InversionzUnboxed.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.rocket-loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.loading-text {
+    position: absolute;
+    bottom: 5%;
+    color: white;
+    font-size: 4rem;
+    font-weight: bold;
+    font-family: 'Inversionz', sans-serif;
+    text-shadow: 0 0 10px #ffc400;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    animation: typing 3s steps(15, end) infinite, blink-caret 1.5s step-end infinite;
+}
+
+@keyframes typing {
+    0% { width: 0ch; }
+    70% { width: 11ch; }
+    100% { width: 0ch; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #ffc400; }
+}

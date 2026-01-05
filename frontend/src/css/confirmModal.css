@@ -1,0 +1,97 @@
+/* 배경 어둡게 + 페이드인 */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    animation: fadeIn 0.3s ease;
+}
+
+/* 모달 본체 */
+.modal-box {
+    background-color: #1c1c1c;
+    color: white;
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    text-align: center;
+    width: 400px;
+    box-shadow:
+            0 0 10px rgba(255, 255, 255, 0.05),
+            0 0 30px rgba(255, 255, 255, 0.08);
+    transform: translateY(-10px);
+    animation: popIn 0.3s ease forwards;
+}
+
+.modal-box h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    background: linear-gradient(to right, #fbbf24, #facc15);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 버튼 컨테이너 */
+.modal-buttons {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* 버튼 공통 스타일 */
+.confirm-btn, .cancel-btn {
+    flex: 1;
+    padding: 0.6rem;
+    margin: 0 0.7rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+/* 확인 버튼 */
+.confirm-btn {
+    background-color: #ef4444;
+    width: 100%;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    color: white;
+}
+
+.confirm-btn:hover {
+    background-color: #dc2626;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+/* 취소 버튼 */
+.cancel-btn {
+    background-color: #768293;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background-color: #617085;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+/* 페이드 애니메이션 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* 팝업 등장 애니메이션 */
+@keyframes popIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
